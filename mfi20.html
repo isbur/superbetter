@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+try { if (localStorage.getItem("mfi20.lang") === "ru") location.replace("index.html"); } catch (e) {}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f8b">
+<meta name="description" content="Multidimensional Fatigue Inventory (MFI-20): questionnaire, subscale scores, and your result history on this device.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MFI-20">
+<title>MFI-20 — Multidimensional Fatigue Inventory</title>
+<link rel="stylesheet" href="mfi20.css">
+<link rel="alternate" hreflang="en" href="mfi20.html">
+<link rel="alternate" hreflang="ru" href="index.html">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MFI-20%22%2C%22short_name%22%3A%22MFI-20%22%2C%22start_url%22%3A%22mfi20.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f4f7fa%22%2C%22theme_color%22%3A%22%231f5f8b%22%7D">
+</head>
+<body data-lang="en">
+
+<div class="wrap">
+  <header class="top">
+    <div class="row">
+      <h1 id="pageTitle">MFI-20</h1>
+      <div class="lang" id="langSwitch" role="group" aria-label="Language">
+        <a href="index.html" hreflang="ru" lang="ru" aria-label="Русский" onclick="try{localStorage.setItem('mfi20.lang','ru')}catch(e){}">RU</a>
+        <span class="on" aria-current="true" lang="en">EN</span>
+      </div>
+    </div>
+    <div id="progressRow">
+      <div class="progress-text" id="progressText">Answered 0 of 20</div>
+    </div>
+    <div class="bar" id="progressWrap"><i id="progressBar"></i></div>
+    <nav class="views" id="viewNav" aria-label="Sections">
+      <button type="button" data-view="survey" id="navSurvey" aria-current="page">Survey</button>
+      <button type="button" data-view="history" id="navHistory">History</button>
+      <button type="button" data-view="chart" id="navChart">Dynamics</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="survey">
+      <div class="intro" id="intro">
+        <b>Multidimensional Fatigue Inventory (MFI-20)</b><br>
+        Rate how you have felt lately. For each statement, choose the number that fits.
+        On the left, <b>Yes, that is true</b>; on the right, <b>No, that is not true</b>.
+        Please do not skip a statement.
+      </div>
+      <section class="res-card power" id="powerups" aria-labelledby="powerTitle">
+        <h2 id="powerTitle">Power-up pages</h2>
+        <p class="note" id="powerHint">Each link opens its own page.</p>
+        <div class="power-grid">
+          <a href="emotional-powerups.html">Emotional power-ups</a>
+          <a href="mental-powerups.html">Mental power-ups</a>
+          <a href="physical-powerups.html">Physical power-ups</a>
+          <a href="social-powerups.html">Social power-ups</a>
+        </div>
+      </section>
+      <div id="questions"></div>
+      <div class="credit" id="creditSurvey">Multidimensional Fatigue Inventory (MFI-20)<br>© E. Smets, B. Garssen, B. Bonke</div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="res-card" id="scales"></div>
+      <p class="note" id="rangeNote" style="margin: 4px 6px;">The minimum score on each subscale is 4 and the maximum is 20. A subscale score above 12 is the level at which fatigue can be suspected. A total summed across subscales is not recommended.</p>
+      <div class="res-card note" id="disclaimer">This is a screening questionnaire, not a diagnosis. The result is your subjective rating of how you have felt lately; ask a doctor how to interpret it.</div>
+      <p class="note" id="savedNote" style="margin: 4px 6px;" hidden>This result is saved in the history on this device.</p>
+      <div class="actions">
+        <button class="btn primary" id="shareBtn" type="button">Copy / share result</button>
+        <button class="btn secondary" id="backBtn" type="button">Back to answers</button>
+        <button class="btn secondary" id="restartBtn2" type="button">Start over</button>
+      </div>
+      <details class="answers">
+        <summary id="answersSummary">Show item answers (with the scoring key)</summary>
+        <table id="answersTable"></table>
+      </details>
+      <div class="credit" id="creditResults">Multidimensional Fatigue Inventory (MFI-20)<br>© E. Smets, B. Garssen, B. Bonke</div>
+    </section>
+
+    <section id="history" hidden></section>
+    <section id="chart" hidden></section>
+  </main>
+</div>
+
+<div class="footer" id="footer">
+  <p class="hint" id="hint" aria-live="polite"></p>
+  <div class="inner">
+    <button class="btn secondary" id="restartBtn" type="button">Start over</button>
+    <button class="btn primary" id="resultBtn" type="button">Show result</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<noscript><p class="note" style="margin: 16px;">JavaScript is required to score the questionnaire.</p></noscript>
+
+<script>
+window.MFI_LANG = "en";
+window.MFI_ITEMS = [
+  "I feel fit.",
+  "Physically, I feel only able to do a little.",
+  "I feel very active.",
+  "I feel like doing all sorts of nice things.",
+  "I feel tired.",
+  "I think I do a lot in a day.",
+  "When I am doing something, I can keep my thoughts on it.",
+  "Physically I can take on a lot.",
+  "I dread having to do things.",
+  "I think I do very little in a day.",
+  "I can concentrate well.",
+  "I am rested.",
+  "It takes a lot of effort to concentrate on things.",
+  "Physically I feel I am in a bad condition.",
+  "I have a lot of plans.",
+  "I tire easily.",
+  "I get little done.",
+  "I don\u2019t feel like doing anything.",
+  "My thoughts easily wander.",
+  "Physically I feel I am in an excellent condition."
+];
+</script>
+<script src="mfi20.js"></script>
+</body>
+</html>
